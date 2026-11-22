@@ -8,3 +8,12 @@ services:
     ports:
       - "127.0.0.1:${JHUANG2023_PORT:-8200}:80"
     restart: unless-stopped
+
+networks:
+  default:
+    # 钉死网段（2026-11-21）：Docker 自动分到的 172.25.0.0/16 和 Binghamton VPN 推的路由整段相同，
+    # 连 VPN 时 nginx 进不来。领号 / 登记：~/src/kris-docs/network/docker-subnets.md
+    ipam:
+      config:
+        - subnet: 10.200.1.0/24
+          gateway: 10.200.1.1
