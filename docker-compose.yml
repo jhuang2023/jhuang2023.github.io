@@ -3,8 +3,8 @@ services:
     build: .
     container_name: modern-resume-theme
     ports:
-      - "4000:4000"
-      - "35729:35729"
+      - "127.0.0.1:4000:4000"     # 只绑本机：发布到 0.0.0.0 会走 DNAT→FORWARD 绕过 ufw（2026-11-24）
+      - "127.0.0.1:35729:35729"   # livereload；从别的机器看用 SSH / Cursor 端口转发
     volumes:
       - ./:/srv/jekyll
       - bundle_cache:/usr/local/bundle
