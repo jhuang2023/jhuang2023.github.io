@@ -1127,6 +1127,9 @@ body.theme-light .section-nav.is-idle:not(.is-collapsed)
 
   .section-nav-mobile-progress {
     display: block;
+    /* The 768px block above sets width: 100%; with these side margins that pushed
+       the page ~43px wider than the phone (horizontal scroll). auto = fill minus margins. */
+    width: auto;
     height: 2px;
     margin: 0.2rem 4.25rem 0;
     overflow: hidden;
@@ -1339,6 +1342,26 @@ body.theme-light .section-nav.is-idle:not(.is-collapsed)
     height: 100%;
     background: var(--section-nav-accent, #173f6b);
     transition: width 0.2s ease;
+  }
+}
+
+/* Phone tap targets: Back, language and print/download are drawn ~28px tall.
+   An invisible 44px hit area makes them tappable without changing how they look. */
+@media screen and (max-width: 768px) {
+  .doc-action {
+    position: relative;
+  }
+
+  .local-back::after,
+  .lang-toggle::after,
+  .doc-action::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
   }
 }
 

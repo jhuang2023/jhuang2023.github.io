@@ -2,10 +2,8 @@ FROM ruby:2.7-bullseye AS build
 
 WORKDIR /srv/jekyll
 
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends build-essential git \
-  && rm -rf /var/lib/apt/lists/* \
-  && gem install bundler -v 2.4.22
+# ruby:2.7-bullseye 自带 git 和 build-essential，不再 apt-get：Dec-13 bullseye-security 撤了 git deb11u5，apt 404 建不起来
+RUN gem install bundler -v 2.4.22
 
 ENV BUNDLE_FORCE_RUBY_PLATFORM=1
 
